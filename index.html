@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Xử Lý Mảng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section {
+            border: 1px solid #000;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #000;
+            font-size: 14px;
+        }
+
+        button {
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #000;
+            min-height: 40px;
+        }
+
+        .array-display {
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #000;
+        }
+
+        .input-extra {
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>BÀI TẬP XỬ LÝ MẢNG</h1>
+
+        <!-- PHẦN NHẬP MẢNG -->
+        <div class="section">
+            <h3>Nhập Mảng Số Nguyên</h3>
+            <input type="text" id="inputArray"
+                placeholder="Nhập các số nguyên cách nhau bằng dấu phẩy (VD: 1,5,-3,8,2)">
+            <button onclick="luuMang()">Lưu Mảng</button>
+            <div class="array-display" id="displayArray">Chưa có mảng</div>
+        </div>
+
+        <!-- CHỌN CHỨC NĂNG -->
+        <div class="section">
+            <h3>Chọn Chức Năng</h3>
+            <select id="chonChucNang" onchange="hienThiInput()">
+                <option value="">-- Chọn chức năng --</option>
+                <option value="1">1. Tổng các số dương trong mảng</option>
+                <option value="2">2. Đếm có bao nhiêu số dương trong mảng</option>
+                <option value="3">3. Tìm số nhỏ nhất trong mảng</option>
+                <option value="4">4. Tìm số dương nhỏ nhất trong mảng</option>
+                <option value="5">5. Tìm số chẵn cuối cùng trong mảng</option>
+                <option value="6">6. Đổi chỗ 2 giá trị trong mảng theo vị trí</option>
+                <option value="7">7. Sắp xếp mảng theo thứ tự tăng dần</option>
+                <option value="8">8. Tìm số nguyên tố đầu tiên trong mảng</option>
+                <option value="9">9. Nhập mảng số thực - Đếm số nguyên</option>
+                <option value="10">10. So sánh số lượng số dương và số âm</option>
+            </select>
+
+            <!-- Input cho chức năng 6 -->
+            <div id="inputDoiCho" class="input-extra">
+                <input type="number" id="viTri1" placeholder="Vị trí 1" min="0">
+                <input type="number" id="viTri2" placeholder="Vị trí 2" min="0">
+            </div>
+
+            <!-- Input cho chức năng 9 -->
+            <div id="inputMangThuc" class="input-extra">
+                <input type="text" id="inputArrayThuc" placeholder="Nhập các số thực (VD: 1.5,3,4.2,7,8.9)">
+            </div>
+
+            <button onclick="thucHien()">Thực Hiện</button>
+            <div class="result" id="ketQua"></div>
+        </div>
+    </div>
+<script src="./main.js"></script>
+</body>
+
+</html>
